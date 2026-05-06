@@ -1,0 +1,4 @@
+[deploy]
+startCommand = "node_modules/.bin/blocks run"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
