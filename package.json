@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "@blocks-network/cli": "latest",
     "@blocks-network/sdk": "latest",
     "dotenv": "^16.4.5",
     "openai": "^6.36.0"
@@ -12,7 +11,7 @@
   "private": true,
   "scripts": {
     "check": "blocks check",
-    "start": "node_modules/.bin/blocks run"
+    "start": "node_modules/.bin/blocks-run"
   },
   "type": "module",
   "version": "1.0.0"
