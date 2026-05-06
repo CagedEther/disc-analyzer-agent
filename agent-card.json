@@ -1,0 +1,82 @@
+{
+  "identity": {
+    "agentName": "disc_analysis_agent_k3m9",
+    "displayName": "DISC Analysis Agent",
+    "description": "Analyzes DISC personality assessment transcripts and generates structured behavioral profile reports.",
+    "version": "1.0.0",
+    "provider": {
+      "organization": "disc_analysis_agent_k3m9"
+    }
+  },
+  "capabilities": {
+    "taskKinds": ["request"]
+  },
+  "io": {
+    "inputs": [
+      {
+        "id": "request",
+        "description": "The conversation transcript to analyze for DISC behavioral patterns.",
+        "contentType": "application/json",
+        "required": true,
+        "example": {
+          "transcript": "Let's get started. We need to wrap this up in 30 minutes. I've already made the decision to move forward with option A. No excuses — if there are blockers, escalate them immediately and I'll handle it.",
+          "speaker_label": "Speaker 1"
+        },
+        "schema": {
+          "type": "object",
+          "required": ["transcript"],
+          "properties": {
+            "transcript": {
+              "type": "string",
+              "title": "Conversation Transcript",
+              "default": "Paste your conversation transcript here..."
+            },
+            "speaker_label": {
+              "type": "string",
+              "title": "Speaker Label (optional)",
+              "default": ""
+            }
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "result",
+        "description": "Structured DISC behavioral profile report as JSON.",
+        "contentType": "application/json",
+        "guaranteed": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "overall_profile": {
+              "type": "object",
+              "properties": {
+                "primary": { "type": "string" },
+                "secondary": { "type": "string" },
+                "scores": { "type": "object" },
+                "summary": { "type": "string" }
+              }
+            },
+            "detailed_breakdown": { "type": "array" },
+            "recommendations": { "type": "array" },
+            "confidence": { "type": "string" }
+          }
+        }
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "disc_analysis",
+      "name": "DISC Behavioral Profile Analysis",
+      "description": "Analyzes a conversation transcript and returns a structured DISC personality profile with scores, evidence, and recommendations."
+    }
+  ],
+  "runtime": {
+    "handler": "./handler.ts",
+    "handlerExport": "default",
+    "concurrency": 5,
+    "expectedInstances": 1
+  }
+}
